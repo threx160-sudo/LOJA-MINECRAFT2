@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>CookieMC Loja</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  color: white;
+  overflow-x: hidden;
+  background: linear-gradient(45deg, #ff7b00, #ffae00, #ff7b00);
+  background-size: 400% 400%;
+  animation: fundo 6s infinite;
+}
+
+@keyframes fundo {
+  0% {background-position: 0%;}
+  50% {background-position: 100%;}
+  100% {background-position: 0%;}
+}
+
+/* COOKIES ESPALHADOS */
+.cookies-bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  font-size: 30px;
+  opacity: 0.2;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 20px;
+}
+
+.discord {
+  display: inline-block;
+  background: #5865F2;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  margin-top: 10px;
+}
+
+/* COOKIE CENTRAL */
+.cookie-central {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 200px;
+  text-shadow: 0 0 30px black;
+}
+
+/* LOJA DIREITA */
+.loja {
+  position: absolute;
+  right: 20px;
+  top: 120px;
+  width: 250px;
+}
+
+/* CARDS */
+.card {
+  background: rgba(0,0,0,0.7);
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+
+.price {
+  color: #00ffcc;
+}
+
+/* BOTÕES */
+button {
+  margin-top: 5px;
+  padding: 8px;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.comprar {
+  background: #00ffcc;
+}
+
+.cart {
+  background: purple;
+  color: white;
+}
+
+/* CARRINHO */
+.carrinho {
+  position: fixed;
+  left: -300px;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  background: black;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.carrinho.ativo {
+  left: 0;
+}
+
+.abrir {
+  position: fixed;
+  left: 10px;
+  top: 10px;
+  background: purple;
+  padding: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cookies-bg">
+🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪 🍪
+</div>
+
+<header>
+<h1>🍪 CookieMC Loja</h1>
+<p>IP: cookiemc.funserver.top</p>
+
+<a href="https://discord.gg/yjAjFtU3" target="_blank" class="discord">
+Entrar no Discord
+</a>
+</header>
+
+<div class="cookie-central">
+🍪
+</div>
+
+<div class="abrir" onclick="toggleCarrinho()">
+🛒 (<span id="count">0</span>)
+</div>
+
+<!-- LOJA -->
+<div class="loja">
+
+<div class="card">
+<h2>BETA</h2>
+<p class="price">R$49,99</p>
+<button class="comprar">Comprar</button>
+<button class="cart" onclick="add('BETA',49.99)">Carrinho</button>
+</div>
+
+<div class="card">
+<h2>COOKIE</h2>
+<p class="price">R$35,00</p>
+<button class="comprar">Comprar</button>
+<button class="cart" onclick="add('COOKIE',35)">Carrinho</button>
+</div>
+
+<div class="card">
+<h2>VIP</h2>
+<p class="price">R$19,99</p>
+<button class="comprar">Comprar</button>
+<button class="cart" onclick="add('VIP',19.99)">Carrinho</button>
+</div>
+
+</div>
+
+<!-- CARRINHO -->
+<div id="carrinho" class="carrinho">
+<h2>🛒 Carrinho</h2>
+<ul id="lista"></ul>
+<p id="total">Total: R$0</p>
+<button onclick="toggleCarrinho()">Fechar</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function salvar() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function add(nome, preco) {
+  cart.push({nome, preco});
+  salvar();
+  atualizar();
+}
+
+function atualizar() {
+  let lista = document.getElementById("lista");
+  let total = 0;
+  lista.innerHTML = "";
+
+  cart.forEach(item => {
+    let li = document.createElement("li");
+    li.innerText = item.nome + " - R$" + item.preco;
+    lista.appendChild(li);
+    total += item.preco;
+  });
+
+  document.getElementById("total").innerText = "Total: R$" + total.toFixed(2);
+  document.getElementById("count").innerText = cart.length;
+}
+
+function toggleCarrinho() {
+  document.getElementById("carrinho").classList.toggle("ativo");
+}
+
+atualizar();
+</script>
+
+</body>
+</html>
